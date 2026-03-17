@@ -1,16 +1,12 @@
 <script lang="ts">
-    import LayuiMenu from "$lib/component/menu.svelte";
-    import LayuiMenuItem from "$lib/component/menu-item.svelte";
-    import LayuiIcon from "$lib/component/icon.svelte";
-    import LayuiContainer from "$lib/component/layout-container.svelte";
     import DocLayout from "./docs/layout.svelte";
     import DocGrid from "./docs/grid.svelte";
     import DocButton from "./docs/button.svelte";
     import DocIcon from "./docs/icon.svelte";
     import DocForm from "./docs/form.svelte";
     import DocInput from "./docs/input.svelte";
-    import LayuiGridRow from "$lib/component/grid-row.svelte";
-    import LayuiGridCol from "$lib/component/grid-col.svelte";
+    import {Header,Container,Row, Col, Menu, MenuItem} from "$lib/index.js";
+    import Icon from "$lib/icon.svelte";
 
     let menus: [string, any, 0 | 1 | 2][] = $state([
         // [名称, 组件, 0隐藏 1默认显示 2独立显示]
@@ -31,24 +27,28 @@
     }
 </script>
 
-<LayuiContainer>
-    <LayuiGridRow>
-        <LayuiGridCol size="xs3">
-            <LayuiMenu type="menu">
+<Header>
+    <Container></Container>
+</Header>
+<Container>
+    <Row>
+        <Col size="xs3">
+            <Menu type="menu">
                 {#each menus as m}
-                    <LayuiMenuItem on:click={() => showOnly(m)}>
-                        <LayuiIcon type={m[2] > 0 ? "eye" : "eye-invisible"} />
+                    <MenuItem on:click={() => showOnly(m)}>
+                        <Icon type={m[2] > 0 ? "eye" : "eye-invisible"} />
                         <span>{m[0]}</span>
-                    </LayuiMenuItem>
+                    </MenuItem>
                 {/each}
-            </LayuiMenu>
-        </LayuiGridCol>
-        <LayuiGridCol size="xs9">
+            </Menu>
+        </Col>
+        <Col size="xs9">
             {#each menus as m}
                 {#if m[2] > 0}
-                    <svelte:component this={m[1]} />
+                    {@const Component = m[1]}
+                    <Component />
                 {/if}
             {/each}
-        </LayuiGridCol>
-    </LayuiGridRow>
-</LayuiContainer>
+        </Col>
+    </Row>
+</Container>

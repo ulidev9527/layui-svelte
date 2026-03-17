@@ -12,5 +12,4 @@
     style="{size ? `font-size: ${size}px;` : ''} {color
         ? `color: ${color};`
         : ''}"
-    on:click
-/>
+></i>

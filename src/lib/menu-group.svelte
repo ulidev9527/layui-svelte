@@ -9,13 +9,13 @@
     {$$props.class}"
     style={$$props.style}
 >
-    <div class="layui-menu-body-title" on:click={() => (open = !open)}>
+    <button class="layui-menu-body-title" on:click={() => (open = !open)}>
         {#if title}
             {title}
         {:else}
             <slot name="title" />
         {/if}
-    </div>
+    </button>
     <ul>
         <slot />
     </ul>
