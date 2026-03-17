@@ -1,7 +1,7 @@
 <script lang="ts">
-	let { children, ...props }: any = $props();
+	let id = "";
 </script>
 
-<form class="layui-form" {...props}>
-	{@render children?.()}
+<form id={id} class="layui-form">
+	<slot />
 </form>

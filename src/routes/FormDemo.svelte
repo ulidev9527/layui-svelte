@@ -1,44 +1,38 @@
 <script lang="ts">
-	import { Form, FormItem, Input, Textarea, Select, Button, Card, Checkbox } from "$lib";
+	import {
+		Form,
+		FormItem,
+		Input,
+		Textarea,
+		Select,
+		Button,
+		Card,
+		Checkbox,
+	} from "$lib";
 
-	let username = $state('');
-	let phone = $state('');
-	let email = $state('');
-	let password = $state('');
-	let number = $state('');
-	let url = $state('');
-	let interest = $state('1');
-	let city = $state('');
-	let desc = $state('');
+	let username = $state("");
+	let phone = $state("");
+	let email = $state("");
+	let password = $state("");
+	let number = $state("");
+	let url = $state("");
+	let interest = $state("1");
+	let city = $state("");
+	let desc = $state("");
 	let agree = $state(false);
 	let hobby1 = $state(false);
 	let hobby2 = $state(true);
-
-
-
 </script>
 
 <h1>表单 Form</h1>
 
 <Card header="基础表单">
 	<Form>
-		<FormItem label="用户名">
+		<FormItem label="用户名" layout="inline">
 			<Input bind:value={username} placeholder="请输入用户名" />
 		</FormItem>
-		<FormItem label="手机号">
-			<Input bind:value={phone} type="tel" placeholder="请输入手机号" />
-		</FormItem>
-		<FormItem label="邮箱">
-			<Input bind:value={email} type="email" placeholder="请输入邮箱" />
-		</FormItem>
-		<FormItem label="密码">
-			<Input bind:value={password} type="password" placeholder="6到12位字符" />
-		</FormItem>
-		<FormItem label="数字">
-			<Input bind:value={number} type="number" placeholder="请输入数字" />
-		</FormItem>
-		<FormItem label="网址">
-			<Input bind:value={url} type="url" placeholder="请输入网址" />
+		<FormItem>
+			<Input placeholder="2" />
 		</FormItem>
 		<FormItem label="兴趣">
 			<Select bind:value={interest}>
@@ -69,6 +63,7 @@
 		</FormItem>
 		<FormItem>
 			<Button type="primary">提交</Button>
+			<Button type="reset">提交</Button>
 		</FormItem>
 	</Form>
 </Card>

@@ -3,7 +3,11 @@
 	import './styles/var.css';
 	import './styles/modules/icon.css';
 
-	let { type = '', size, color, ...props }: any = $props();
+	let { type = '', size, color }: {
+		type?:string,
+		size?:number,
+		color?:string,
+	} = $props();
 
 	let className = $derived(() => {
 		let cls = 'layui-icon';
@@ -19,4 +23,4 @@
 	});
 </script>
 
-<i class={className()} style={style()} {...props}></i>
+<i class={className()} style={style()}></i>
