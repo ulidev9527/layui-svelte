@@ -1,26 +1,23 @@
 <script lang="ts">
-	import './styles/base.css';
-	import './styles/var.css';
-	import './styles/modules/button.css';
-	import './styles/modules/theme.css';
+	import "./styles/base.css";
+	import "./styles/var.css";
+	import "./styles/modules/button.css";
+	import "./styles/modules/theme.css";
 
-	type ButtonType = 'default' | 'primary' | 'normal' | 'warm' | 'danger' | 'disabled' | 'checked';
-	type ButtonSize = '' | 'lg' | 'sm' | 'xs';
-	type BorderColor = 'green' | 'blue' | 'orange' | 'red' | 'purple' | 'default';
+	type ButtonSize = "" | "lg" | "sm" | "xs";
 
 	let {
-		type = 'default' as ButtonType,
-		size = '' as ButtonSize,
-		border = '' as BorderColor | '',
+		color = "green",
+		size = "" as ButtonSize,
+		border = false,
 		radius = false,
 		fluid = false,
 		disabled = false,
 		children,
-		...props
 	}: {
-		type?: ButtonType;
+		color?: ColorType;
 		size?: ButtonSize;
-		border?: BorderColor | '';
+		border?: boolean;
 		radius?: boolean;
 		fluid?: boolean;
 		disabled?: boolean;
@@ -29,20 +26,23 @@
 	} = $props();
 
 	let className = $derived(() => {
-		let cls = 'layui-btn';
-		if (type !== 'default') cls += ` layui-btn-${type}`;
-		if (size) cls += ` layui-btn-${size}`;
+		let cls = "layui-btn";
+
 		if (border) {
-			if (border === 'default') cls += ' layui-border';
-			else cls += ` layui-border-${border}`;
+			cls += ` layui-btn-primary`;
 		}
-		if (radius) cls += ' layui-btn-radius';
-		if (fluid) cls += ' layui-btn-fluid';
-		if (disabled) cls += ' layui-btn-disabled';
+		if (!disabled) {
+			if (border) cls += ` layui-border layui-border-${color}`;
+			else cls += ` layui-bg-${color}`;
+		}
+		if (size) cls += ` layui-btn-${size}`;
+		if (radius) cls += " layui-btn-radius";
+		if (fluid) cls += " layui-btn-fluid";
+		if (disabled) cls += " layui-btn-disabled";
 		return cls;
 	});
 </script>
 
-<button class={className()} {...props}>
+<button class={className()}>
 	{@render children?.()}
 </button>
