@@ -2,7 +2,7 @@ export const LAYUI_COLORS = ["", "red", "orange", "green", "blue", "purple", "bl
 
 export type ColorType = typeof LAYUI_COLORS[number];
 
-export  type GrayType =
+export type GrayType =
     "" |
     "100" |
     "200" |
@@ -14,7 +14,7 @@ export  type GrayType =
     "800" |
     "900";
 
-export  type AnimType =
+export type AnimType =
     "" |
     "layui-anim-down" |
     "layui-anim-up" |

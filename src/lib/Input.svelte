@@ -2,16 +2,23 @@
 	import "./styles/base.css";
 	import "./styles/var.css";
 	import "./styles/modules/form.css";
+	import { getContext } from "svelte";
 
-	export let id = "";
-	export let name = "";
-	export let value: string = "";
-	export let placeholder: string = "";
+	const formConfig = getContext("form-config") as any;
+
+	let {
+		id = formConfig.id || "",
+		value = $bindable(""),
+		placeholder = "",
+	}: {
+		id?: string;
+		value?: string;
+		placeholder?: string;
+	} = $props();
 </script>
 
 <input
 	id={id != "" ? id : crypto.randomUUID().slice(0, 8)}
-	{name}
 	class="layui-input"
 	bind:value
 	{placeholder}

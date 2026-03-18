@@ -9,27 +9,68 @@
 	import IconDemo from "./IconDemo.svelte";
 	import FormDemo from "./FormDemo.svelte";
 	import { onMount } from "svelte";
-    import AnimDemo from "./AnimDemo.svelte";
+	import AnimDemo from "./AnimDemo.svelte";
 
-	let current = $state("home");
+	class MenuItem {
+		constructor(
+			id: string,
+			name: string,
+			component?: any,
+			children?: MenuItem[],
+		) {
+			this.id = id;
+			this.name = name;
+			this.component = component;
+			this.children = children;
+		}
 
-	const menus = [
-		{ id: "anim", name: "Anim 动画", component: AnimDemo },
-		{ id: "badge", name: "Badge 徽章", component: BadgeDemo },
-		{ id: "button", name: "Button 按钮", component: ButtonDemo },
-		{ id: "form", name: "Form 表单", component: FormDemo },
-		{ id: "grid", name: "Grid 栅格", component: GridDemo },
-		{ id: "icon", name: "Icon 图标", component: IconDemo },
-		{ id: "layout", name: "Layout 布局", component: LayoutDemo },
-		{ id: "progress", name: "Progress 进度条", component: ProgressDemo },
-		{ id: "timeline", name: "Timeline 时间线", component: TimelineDemo },
+		id: string;
+		name: string;
+		component?: any;
+		children?: MenuItem[];
+	}
+
+	const menus: MenuItem[] = [
+		new MenuItem("home", "主页", null),
+		new MenuItem("anim", "Anim 动画", AnimDemo),
+		new MenuItem("badge", "Badge 徽章", BadgeDemo),
+		new MenuItem("button", "Button 按钮", ButtonDemo),
+		new MenuItem("form", "Form 表单", undefined, [
+			new MenuItem("form-basic", "基础表单", FormDemo),
+			new MenuItem("form-input", "输入框", null),
+			new MenuItem("form-select", "下拉选择", null),
+			new MenuItem("form-checkbox", "复选框", null),
+		]),
+		new MenuItem("grid", "Grid 栅格", GridDemo),
+		new MenuItem("icon", "Icon 图标", IconDemo),
+		new MenuItem("layout", "Layout 布局", LayoutDemo),
+		new MenuItem("progress", "Progress 进度条", ProgressDemo),
+		new MenuItem("timeline", "Timeline 时间线", TimelineDemo),
 	];
 
-	const currentMenu = $derived(menus.find((m) => m.id === current));
-
+	let currentMenu = $state(menus[0]);
+	let currentId = $state("home");
 	onMount(() => {
 		const updateHash = () => {
-			current = location.hash.slice(1) || "home";
+			var targetId = location.hash.slice(1) || "home";
+			if (currentId == targetId) return;
+			currentId = targetId;
+
+			for (const menu of menus) {
+				if (currentId == menu.id) {
+					currentMenu = menu;
+					break;
+				}
+				if (menu.children) {
+					const child = menu.children.find(
+						(c: any) => c.id === currentId,
+					);
+					if (child) {
+						currentMenu = child;
+						break;
+					}
+				}
+			}
 		};
 		updateHash();
 		window.addEventListener("hashchange", updateHash);
@@ -44,19 +85,40 @@
 	<Side>
 		<Nav tree>
 			{#each menus as menu}
-				<NavItem active={current === menu.id}>
-					<a href="#{menu.id}">{menu.name}</a>
-				</NavItem>
+				{#if menu.children}
+					<NavItem
+						hasChild={menu.children != null}
+						active={menu.children == null
+							? currentId == menu.id
+							: menu.children.some((c) => currentId == c.id)}
+					>
+						<a href="#{menu.children[0].id}">{menu.name}</a>
+						<dl class="layui-nav-child">
+							{#each menu.children as child}
+								<dd
+									class={currentId === child.id
+										? "layui-this"
+										: ""}
+								>
+									<a href="#{child.id}">{child.name}</a>
+								</dd>
+							{/each}
+						</dl>
+					</NavItem>
+				{:else}
+					<NavItem active={currentId === menu.id}>
+						<a href="#{menu.id}">{menu.name}</a>
+					</NavItem>
+				{/if}
 			{/each}
 		</Nav>
 	</Side>
 	<LayoutBody>
+		<p>
+			{currentId}-{currentMenu.name}
+		</p>
 		<div style="padding: 15px;">
-			{#if current === "home"}
-				<h1>Layui Svelte 组件库</h1>
-				<p>基于 Layui CSS 的 Svelte 5 组件库</p>
-				<p>点击左侧菜单查看各组件示例</p>
-			{:else if currentMenu}
+			{#if currentMenu?.component}
 				<currentMenu.component />
 			{:else}
 				<p>待实现</p>

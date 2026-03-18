@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { AnimType } from "$lib";
     import Anim from "$lib/Anim.svelte";
     import Col from "$lib/Col.svelte";
     import Row from "$lib/Row.svelte";

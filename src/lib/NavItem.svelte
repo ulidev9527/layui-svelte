@@ -1,9 +1,20 @@
 <script lang="ts">
-	let { active = false, children, ...props }: any = $props();
+	let {
+		active = false,
+		hasChild = false,
+		children,
+		...props
+	}: {
+		active?: boolean;
+		hasChild?: boolean;
+		children: any;
+	} = $props();
 
 	let className = $derived(() => {
-		let cls = 'layui-nav-item';
-		if (active) cls += ' layui-this';
+		let cls = "layui-nav-item";
+		if (active) {
+			cls += hasChild ? " layui-nav-itemed" : " layui-this";
+		}
 		return cls;
 	});
 </script>

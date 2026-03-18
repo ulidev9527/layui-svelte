@@ -22,19 +22,34 @@
 	let agree = $state(false);
 	let hobby1 = $state(false);
 	let hobby2 = $state(true);
+
+	function resetForm() {
+		username = "";
+		phone = "";
+		email = "";
+		password = "";
+		number = "";
+		url = "";
+		interest = "1";
+		city = "";
+		desc = "";
+		agree = false;
+		hobby1 = false;
+		hobby2 = true;
+	}
 </script>
 
 <h1>表单 Form</h1>
 
 <Card header="基础表单">
 	<Form>
-		<FormItem label="用户名" layout="inline">
+		<FormItem id="name" label="用户名" layout="inline">
 			<Input bind:value={username} placeholder="请输入用户名" />
 		</FormItem>
 		<FormItem>
 			<Input placeholder="2" />
 		</FormItem>
-		<FormItem label="兴趣">
+		<FormItem id="interest" label="兴趣">
 			<Select bind:value={interest}>
 				<option value="">请选择</option>
 				<option value="0">写作</option>
@@ -43,7 +58,7 @@
 				<option value="3">音乐</option>
 			</Select>
 		</FormItem>
-		<FormItem label="城市">
+		<FormItem id="city" label="城市">
 			<Select bind:value={city}>
 				<option value="">请选择</option>
 				<option value="beijing">北京</option>
@@ -51,19 +66,19 @@
 				<option value="guangzhou">广州</option>
 			</Select>
 		</FormItem>
-		<FormItem label="描述">
+		<FormItem id="desc" label="描述">
 			<Textarea bind:value={desc} placeholder="请输入描述" />
 		</FormItem>
-		<FormItem label="爱好">
+		<FormItem id="hobby" label="爱好">
 			<Checkbox bind:checked={hobby1} title="写作" />
 			<Checkbox bind:checked={hobby2} title="阅读" />
 		</FormItem>
-		<FormItem label="协议">
+		<FormItem id="user_p" label="协议">
 			<Checkbox bind:checked={agree} title="同意用户协议" />
 		</FormItem>
 		<FormItem>
-			<Button type="primary">提交</Button>
-			<Button type="reset">提交</Button>
+			<Button color="green">提交</Button>
+			<Button onclick={resetForm}>重置</Button>
 		</FormItem>
 	</Form>
 </Card>
