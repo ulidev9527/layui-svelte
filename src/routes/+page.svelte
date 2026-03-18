@@ -9,11 +9,12 @@
 	import IconDemo from "./IconDemo.svelte";
 	import FormDemo from "./FormDemo.svelte";
 	import { onMount } from "svelte";
+    import AnimDemo from "./AnimDemo.svelte";
 
 	let current = $state("home");
 
 	const menus = [
-		{ id: "anim", name: "Anim 动画", component: null },
+		{ id: "anim", name: "Anim 动画", component: AnimDemo },
 		{ id: "badge", name: "Badge 徽章", component: BadgeDemo },
 		{ id: "button", name: "Button 按钮", component: ButtonDemo },
 		{ id: "form", name: "Form 表单", component: FormDemo },
