@@ -1,4 +1,5 @@
-export {default as Anim} from "./Anim.svelte";
+export * from "./const.svelte";
+export { default as Anim } from "./Anim.svelte";
 export { default as Button } from './Button.svelte';
 export { default as Badge } from './Badge.svelte';
 export { default as Progress } from './Progress.svelte';

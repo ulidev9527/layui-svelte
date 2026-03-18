@@ -3,8 +3,13 @@
 	import "./styles/var.css";
 	import "./styles/modules/panel.css";
 
-	export let header: string = "";
-	export let children: any;
+	let {
+		header = "",
+		children,
+	}: {
+		header?: string;
+		children?: any;
+	} = $props();
 </script>
 
 <div class="layui-card">

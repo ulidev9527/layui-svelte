@@ -3,6 +3,7 @@
 	import "./styles/var.css";
 	import "./styles/modules/button.css";
 	import "./styles/modules/theme.css";
+    import type { ColorType } from "./const.svelte";
 
 	type ButtonSize = "" | "lg" | "sm" | "xs";
 
