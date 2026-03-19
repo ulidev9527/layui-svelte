@@ -1,0 +1,60 @@
+.layui-input-wrap {
+    display: flex;
+    outline-width: 1px;
+    outline-style: solid;
+    outline-color: var(--lay-border-color);
+    align-items: center;
+    justify-content: center;
+}
+
+.layui-input-wrap:hover,
+.layui-input-wrap:focus-within {
+    box-shadow: var(--lay-color-accent);
+    border-color: #f60;
+}
+
+.layui-input-wrap .layui-input {
+    padding: 0;
+    padding-left: 10px;
+    flex-grow: 1;
+    border: none;
+}
+
+.layui-input:hover,
+.layui-input:focus {
+    border: none !important;
+    box-shadow: none;
+}
+
+.layui-input-wrap .layui-input-suffix,
+.layui-input-wrap .layui-input-prefix {
+    display: flex;
+    position: static;
+    width: auto;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.layui-input-wrap .layui-input-suffix .layui-icon,
+.layui-input-wrap .layui-input-prefix .layui-icon {
+    pointer-events: auto !important;
+}
+
+.layui-input-wrap .layui-input-suffix .layui-icon-clear,
+.layui-input-wrap .layui-input-suffix .layui-icon-eye,
+.layui-input-wrap .layui-input-suffix .layui-icon-eye-invisible {
+    color: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.layui-input-wrap .layui-input-suffix .layui-icon-clear,
+.layui-input-wrap .layui-input-suffix .layui-icon-eye,
+.layui-input-wrap .layui-input-suffix .layui-icon-eye-invisible {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+
+.layui-input-wrap .layui-input-prefix+.layui-input {
+    padding-left: 0;
+}

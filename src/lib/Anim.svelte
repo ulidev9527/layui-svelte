@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { AnimType } from "./const.svelte";
     import "./styles/modules/anim.css";
 
     let {

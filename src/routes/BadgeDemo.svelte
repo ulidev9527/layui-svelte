@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Badge, Card, LAYUI_COLORS } from "$lib";
+	import { Badge, Card, LAYUI_COLOR } from "$lib";
 	import Button from "$lib/Button.svelte";
 </script>
 
@@ -11,17 +11,17 @@
 </Card>
 
 <Card header="颜色">
-	{#each LAYUI_COLORS as color}
+	{#each LAYUI_COLOR as color}
 		<Badge style="margin-right:10px" {color}
 			>{color == "" ? "默认" : color}</Badge
 		>
 	{/each}
 	<hr />
-	{#each LAYUI_COLORS as color}
+	{#each LAYUI_COLOR as color}
 		<Badge style="margin-right:10px" {color} type="dot"></Badge>
 	{/each}
 	<hr />
-	{#each LAYUI_COLORS as color}
+	{#each LAYUI_COLOR as color}
 		<Badge style="margin-right:10px" {color} type="rim">{101}</Badge>
 	{/each}
 </Card>

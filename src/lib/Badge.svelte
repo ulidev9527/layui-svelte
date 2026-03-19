@@ -2,18 +2,18 @@
 	import "./styles/base.css";
 	import "./styles/var.css";
 	import "./styles/modules/badge.css";
-	import type { ColorType } from "./const.svelte";
+	import type { T_LAYUI_COLOR } from "./const.svelte";
 
 	type BadgeType = "default" | "rim" | "dot";
 
 	let {
 		type = "default" as BadgeType,
-		color = "" as ColorType,
+		color = "" as T_LAYUI_COLOR,
 		children,
 		...props
 	}: {
 		type?: BadgeType;
-		color?: ColorType;
+		color?: T_LAYUI_COLOR;
 		children?: any;
 		[key: string]: any;
 	} = $props();

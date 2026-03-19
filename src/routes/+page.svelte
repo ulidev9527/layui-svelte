@@ -10,6 +10,7 @@
 	import FormDemo from "./FormDemo.svelte";
 	import { onMount } from "svelte";
 	import AnimDemo from "./AnimDemo.svelte";
+    import FormInputDemo from "./FormInputDemo.svelte";
 
 	class MenuItem {
 		constructor(
@@ -37,7 +38,7 @@
 		new MenuItem("button", "Button 按钮", ButtonDemo),
 		new MenuItem("form", "Form 表单", undefined, [
 			new MenuItem("form-basic", "基础表单", FormDemo),
-			new MenuItem("form-input", "输入框", null),
+			new MenuItem("form-input", "输入框", FormInputDemo),
 			new MenuItem("form-select", "下拉选择", null),
 			new MenuItem("form-checkbox", "复选框", null),
 		]),

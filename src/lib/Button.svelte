@@ -3,7 +3,7 @@
 	import "./styles/var.css";
 	import "./styles/modules/button.css";
 	import "./styles/modules/theme.css";
-    import type { ColorType } from "./const.svelte";
+    import type { T_LAYUI_COLOR } from "./const.svelte";
 
 	type ButtonSize = "" | "lg" | "sm" | "xs";
 
@@ -16,7 +16,7 @@
 		disabled = false,
 		children,
 	}: {
-		color?: ColorType;
+		color?: T_LAYUI_COLOR;
 		size?: ButtonSize;
 		border?: boolean;
 		radius?: boolean;
